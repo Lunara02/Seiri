@@ -6,7 +6,9 @@ Desktop app (Windows, portable) to organize your [Mudae](https://mudae.net) hare
 
 ## Download
 
-Get **Seiri-Portable-6.2.0.exe** from the [latest release](../../releases/latest). No installer: put it in its own folder and run it. To update, replace the exe and keep your **Seiri Datos** folder next to it; the app tells you in the sidebar when a newer version is out.
+Get **Seiri-Portable-6.3.0.exe** from the [latest release](../../releases/latest). No installer: put it in its own folder and run it. To update, replace the exe and keep your **Seiri Datos** folder next to it; the app tells you in the sidebar when a newer version is out.
+
+If the single exe does not open on your PC, download **Seiri-6.3.0-carpeta.zip** instead: unzip it, run `Seiri\Seiri.exe`, and your data is kept in a **Seiri Datos** folder next to the `Seiri` folder.
 
 > Windows may show a SmartScreen warning because the app is not code-signed. Choose *More info → Run anyway*.
 
@@ -32,6 +34,9 @@ Open **https://lunara02.github.io/Seiri/** in your phone's browser and choose *A
 - Ready-to-paste sorting commands, and saved positions you can restore.
 - Photos tab: see which photos of your characters match each other (all the characters of a set together) and browse photos by tag, with what each tag means.
 - Timers on Home for claim, rolls, `$daily`, `$dk` and vote, with optional notifications; quick-copy commands (`$im`, `$wish`, `$like`…) in each character card.
+- Missing tab: see which characters you lack from each of your series, follow the ones you want (or all of them in small series), and copy a ready-to-paste "wanted" list for Discord.
+- Upload your own photos to Imgur from the app, with cropping, and copy the command to add them in Mudae.
+- Sort a single series by kakera without moving the rest of your harem; the command only covers the positions that change.
 - Several profiles, for different servers or accounts.
 - Export your list or a web view to share with friends; import theirs (read only).
 - English and Spanish, dark and light themes, optional visual effects.
@@ -52,7 +57,9 @@ Aplicación de escritorio (Windows, portable) para ordenar tu harem de [Mudae](h
 
 ### Descarga
 
-Descarga **Seiri-Portable-6.2.0.exe** desde la [última versión](../../releases/latest). No hay instalador: ponlo en su propia carpeta y ejecútalo. Para actualizar, reemplaza el exe y deja junto a él tu carpeta **Seiri Datos**; la app avisa en la barra lateral cuando hay una versión nueva.
+Descarga **Seiri-Portable-6.3.0.exe** desde la [última versión](../../releases/latest). No hay instalador: ponlo en su propia carpeta y ejecútalo. Para actualizar, reemplaza el exe y deja junto a él tu carpeta **Seiri Datos**; la app avisa en la barra lateral cuando hay una versión nueva.
+
+Si el exe de un solo archivo no abre en tu PC, descarga en su lugar **Seiri-6.3.0-carpeta.zip**: descomprímelo, ejecuta `Seiri\Seiri.exe` y tus datos se guardan en una carpeta **Seiri Datos** junto a la carpeta `Seiri`.
 
 > Windows puede mostrar un aviso de SmartScreen porque la app no está firmada. Elige *Más información → Ejecutar de todas formas*.
 
@@ -78,6 +85,9 @@ Abre **https://lunara02.github.io/Seiri/** en el navegador del teléfono y elige
 - Comandos de orden listos para pegar y posiciones guardadas que puedes restaurar.
 - Pestaña Fotos: mira qué fotos de tus personajes combinan entre sí (con todos los personajes de un conjunto juntos) y explora las fotos por etiqueta, con el significado de cada una.
 - Temporizadores en Inicio para reclamo, tiradas, `$daily`, `$dk` y voto, con avisos opcionales; comandos de copia rápida (`$im`, `$wish`, `$like`…) en la ficha de cada personaje.
+- Pestaña Faltantes: mira qué personajes te faltan de cada serie, sigue los que quieras (o todos en las series pequeñas) y copia una lista de «lo que busco» lista para pegar en Discord.
+- Sube tus propias fotos a Imgur desde la app, con recorte, y copia el comando para añadirlas en Mudae.
+- Ordena una sola serie por kakera sin mover el resto de tu harem; el comando solo cubre los puestos que cambian.
 - Varios perfiles, para distintos servidores o cuentas.
 - Exporta tu lista o una vista web para compartir con amigos; importa las suyas (solo lectura).
 - Español e inglés, tema oscuro y claro, efectos visuales opcionales.
