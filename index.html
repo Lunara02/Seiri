@@ -25,6 +25,7 @@
     <button type="button" class="tab-btn" data-tab="lib"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Biblioteca</span><em class="count" id="navCountLib"></em></button>
     <button type="button" class="tab-btn" data-tab="series"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/></svg><span>Series</span><em class="count" id="navCountSeries"></em></button>
     <button type="button" class="tab-btn" data-tab="photos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span>Fotos</span></button>
+    <button type="button" class="tab-btn" data-tab="missing"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.9 3.1-7 7-7"/><path d="M16 16l4 4M20 16l-4 4"/></svg><span>Faltantes</span></button>
     <button type="button" class="tab-btn" data-tab="friends"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.7.8 3 2.6 3 5.5"/></svg><span>Amigos</span><em class="count" id="navCountFriends"></em></button>
     <div class="nav-sep"></div>
     <button type="button" class="tab-btn" data-tab="settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Ajustes</span></button>
@@ -218,6 +219,7 @@
 </main>
 
 <main id="tabPhotos" class="page hidden" hidden></main>
+<main id="tabMissing" class="page hidden" hidden></main>
 <main id="tabFriends" class="page hidden" hidden></main>
 <main id="tabSettings" class="page hidden" hidden></main>
 </div>
@@ -471,40 +473,69 @@
       <h1 id="editName"></h1>
       <p class="sr" id="editSeries"></p>
       <div class="data">
-        <div><div class="v k" id="roKakera">0</div><div class="l">Kakera</div></div>
-        <div><div class="v" id="roKeys">0</div><div class="l">Llaves</div></div>
-        <div><div class="v" id="roRank">—</div><div class="l">Ranking de claim</div></div>
-        <div><div class="v" id="roSpheres">—</div><div class="l">Esferas</div></div>
+        <div class="stat"><div class="v k" id="roKakera">0</div><div class="l">Kakera</div></div>
+        <div class="stat keys"><div class="v" id="roKeys">0</div><div class="l">Llaves</div></div>
+        <div class="stat"><div class="v" id="roRank">—</div><div class="l">Ranking de claim</div></div>
+        <div class="stat"><div class="v" id="roSpheres">—</div><div class="l">Esferas</div></div>
       </div>
-      <h3>Página en Mudae</h3>
-      <p>Abre la ficha oficial del personaje en mudae.net.</p>
-      <a class="code code-link" id="editLink" href="#" target="_blank" rel="noopener"><span id="editCode">—</span><b>Abrir en mudae.net</b></a>
-      <h3>Fotos que combinan</h3>
-      <p>Mira qué fotos de este personaje combinan con las de otros que tienes.</p>
-      <div class="btn-row"><button type="button" class="btn" id="btnEditMatches">Ver fotos que combinan</button><button type="button" class="btn" id="btnEditTags">Ver etiquetas de sus fotos</button></div>
-      <h3>Comandos rápidos</h3>
-      <p>Copian el comando con el nombre de este personaje, listo para pegar en Discord.</p>
-      <div class="btn-row" id="editQuickCmds">
-        <button type="button" class="btn small" data-qcmd="$im {n}" title="Muestra la ficha del personaje en Mudae">Información</button>
-        <button type="button" class="btn small" data-qcmd="$ima {s}" title="Busca la serie del personaje en Mudae">Su serie</button>
-        <button type="button" class="btn small" data-qcmd="$alist {n}" title="Lista los nombres alternativos disponibles">Alias</button>
-        <button type="button" class="btn small" data-qcmd="$fm {n}" title="Lo convierte en tu personaje favorito">Hacerlo favorito</button>
-        <button type="button" class="btn small" data-qcmd="$wish {n}" title="Lo añade a tu lista de deseos">Añadir a deseos</button>
-        <button type="button" class="btn small" data-qcmd="$like {n}" title="Lo añade a tu lista de favoritos">Me gusta</button>
-      </div>
-      <div id="editHexSection">
-        <h3>Color de marco</h3>
-        <p id="frameHint"></p>
-        <div class="frame-row">
-          <div>
+
+      <section class="ec-card" id="editHexSection">
+        <div class="ec-head"><h3>Color de marco</h3><p id="frameHint"></p></div>
+        <div class="ec-body">
+          <div class="ec-ctl">
             <div class="sw-label" id="swLabel">Colores de la foto</div>
             <div class="swatches" id="swatches"></div>
-            <div class="hx"><input class="input" id="editHex" maxlength="7" placeholder="#6FA8FF" autocomplete="off" spellcheck="false"><span class="muted">o escribe tu propio color</span></div>
-            <div class="hx"><button type="button" class="btn primary small" id="btnSaveEdit" hidden title="Guarda el color de marco y copia el comando para aplicarlo en Mudae">Guardar color</button><span class="muted" id="saveColorNote"></span></div>
+            <div class="ec-pick-row">
+              <label class="ec-pick" title="Elegir color"><input type="color" id="editColorPicker" value="#8b5cf6" aria-label="Elegir color"><span></span></label>
+              <input class="input" id="editHex" maxlength="7" placeholder="#6FA8FF" autocomplete="off" spellcheck="false" aria-label="Código del color">
+              <button type="button" class="btn primary small" id="btnSaveEdit" hidden title="Guarda el color de marco y copia el comando para aplicarlo en Mudae">Guardar color</button>
+            </div>
+            <span class="muted ec-note" id="saveColorNote"></span>
           </div>
           <div class="frame-prev"><div class="media" id="framePrev"><img alt="" referrerpolicy="no-referrer"></div><div class="hex-read" id="hexRead">Sin color</div></div>
         </div>
+      </section>
+
+      <div class="quick">
+        <a class="btn small" id="editLink" href="#" target="_blank" rel="noopener" title="Abre la ficha oficial del personaje en mudae.net"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Ver en mudae.net</span></a><span id="editCode" hidden></span>
+        <button type="button" class="btn small" id="btnEditMatches" title="Mira qué fotos de este personaje combinan con las de otros que tienes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span>Ver fotos que combinan</span></button>
+        <button type="button" class="btn small" id="btnEditTags" title="Mira las etiquetas de sus fotos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>Ver etiquetas de sus fotos</span></button>
       </div>
+
+      <details class="acc" id="accCmds">
+        <summary>Comandos rápidos</summary>
+        <div class="acc-body">
+          <p class="muted">Copian el comando con el nombre de este personaje, listo para pegar en Discord.</p>
+          <div class="btn-row" id="editQuickCmds">
+            <button type="button" class="btn small" data-qcmd="$im {n}" title="Muestra la ficha del personaje en Mudae">Información</button>
+            <button type="button" class="btn small" data-qcmd="$ima {s}" title="Busca la serie del personaje en Mudae">Su serie</button>
+            <button type="button" class="btn small" data-qcmd="$alist {n}" title="Lista los nombres alternativos disponibles">Alias</button>
+            <button type="button" class="btn small" data-qcmd="$fm {n}" title="Lo convierte en tu personaje favorito">Hacerlo favorito</button>
+            <button type="button" class="btn small" data-qcmd="$wish {n}" title="Lo añade a tu lista de deseos">Añadir a deseos</button>
+            <button type="button" class="btn small" data-qcmd="$like {n}" title="Lo añade a tu lista de favoritos">Me gusta</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc" id="custImgSec">
+        <summary>Imágenes propias <small class="muted" id="custImgCount"></small></summary>
+        <div class="acc-body">
+          <p class="muted">Mudae solo acepta fotos subidas a Imgur. Sube la foto allí, pega el enlace y copia el comando para Discord.</p>
+          <div class="ci-add">
+            <input class="input" id="custImgUrl" placeholder="https://i.imgur.com/abc123.png" autocomplete="off" spellcheck="false" inputmode="url">
+            <button type="button" class="btn small primary" id="btnCustImgAdd">Guardar enlace</button>
+          </div>
+          <div class="btn-row ci-up"><button type="button" class="btn small" id="btnCustImgPick">Subir foto desde el PC…</button><button type="button" class="btn small ghost" id="btnCustImgSetup">Configurar Imgur</button><a class="btn small ghost" href="https://imgur.com/upload" target="_blank" rel="noopener">Abrir Imgur</a><input type="file" id="custImgFile" accept="image/png,image/jpeg,image/gif,image/webp" hidden></div>
+          <p class="muted ci-empty" id="custImgEmpty">Todavía no has guardado imágenes de este personaje.</p>
+          <div class="ci-list" id="custImgList"></div>
+          <div class="btn-row"><button type="button" class="btn small" id="btnCustImgAll" hidden>Copiar los que faltan</button></div>
+          <details class="ci-tpl"><summary>Comando que se copia</summary>
+            <p>Escribe el comando como lo usa tu servidor. {n} es el nombre del personaje y {u} el enlace. Si dudas, escribe $help en Discord.</p>
+            <input class="input" id="custImgTpl" autocomplete="off" spellcheck="false">
+          </details>
+        </div>
+      </details>
+
       <div class="acts">
         <button type="button" class="btn" id="btnEditTogglePin" title="Mantiene al personaje en su puesto cuando ordenas el harem">Fijar posición</button>
         <button type="button" class="btn" id="btnEditTop" title="Lo coloca en el puesto número 1 de tu harem">Mover al inicio</button>
@@ -743,6 +774,76 @@
   </div>
 </div>
 
+<div class="modal hidden" id="imgurModal" hidden>
+  <div class="modal-panel narrow" role="dialog" aria-modal="true" aria-labelledby="imgurTitle">
+    <div class="modal-head">
+      <h2 id="imgurTitle">Subida de fotos a Imgur</h2>
+      <button type="button" class="btn small" id="btnCloseImgur">Cerrar</button>
+    </div>
+
+    <div class="char-section">
+      <h4><span>Imgur</span> <span class="kv-pill" id="imgurState">…</span></h4>
+      <span class="hintline">Mudae solo acepta imágenes que estén en Imgur. Con un código gratuito (Client ID), Seiri sube por ti las fotos que elijas, ya recortadas. Las fotos se suben de forma anónima y las ve quien tenga el enlace. Seiri no ve tu contraseña de Imgur.</span>
+      <div class="row">
+        <input class="input" id="imgurId" placeholder="Pega aquí tu Client ID" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="row">
+        <button type="button" class="btn small primary" id="btnImgurSave">Guardar y comprobar</button>
+        <button type="button" class="btn small" id="btnImgurClear">Quitar</button>
+      </div>
+      <span class="hintline" id="imgurMsg"></span>
+    </div>
+
+    <div class="char-section">
+      <h4>Cómo conseguir tu Client ID</h4>
+      <span class="hintline">Se hace una sola vez y tarda un par de minutos.</span>
+      <ol class="ci-steps">
+        <li>
+          <span>Entra en Imgur con tu cuenta. Si no tienes, crearla es gratis.</span>
+          <a class="btn small" href="https://imgur.com/signin" target="_blank" rel="noopener">Abrir Imgur</a>
+        </li>
+        <li>
+          <span>Abre la página donde Imgur registra aplicaciones.</span>
+          <a class="btn small primary" href="https://api.imgur.com/oauth2/addclient" target="_blank" rel="noopener">Registrar aplicación</a>
+        </li>
+        <li>
+          <span>Rellena el formulario así: en nombre pon Seiri; en tipo de autorización elige «Anonymous usage without user authorization»; en dirección (Callback URL) pon https://localhost; en correo, el tuyo; y en descripción, cualquier texto.</span>
+        </li>
+        <li>
+          <span>Pulsa Submit. Imgur te muestra dos códigos: copia el Client ID. El Client Secret no hace falta.</span>
+        </li>
+        <li>
+          <span>Pégalo arriba y pulsa «Guardar y comprobar». Si sale «Conectado», ya puedes subir fotos desde la ficha de cualquier personaje.</span>
+        </li>
+      </ol>
+      <span class="hintline">Si Imgur no te deja registrar la aplicación, sigue funcionando el método manual: sube la foto en imgur.com y pega su enlace en la ficha del personaje.</span>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="wantModal" hidden>
+  <div class="modal-panel narrow" role="dialog" aria-modal="true" aria-labelledby="wantTitle">
+    <div class="modal-head">
+      <h2 id="wantTitle">Lista de lo que busco</h2>
+      <button type="button" class="btn small" id="btnCloseWant">Cerrar</button>
+    </div>
+    <div class="char-section">
+      <span class="hintline">Crea un mensaje con las series y los personajes que te faltan, para pegarlo en Discord y que la gente sepa qué buscas. Es aparte de tu lista de deseos.</span>
+      <div class="row"><label class="want-l"><span>Qué incluir</span>
+        <select class="input" id="wantScope">
+          <option value="follow">Los personajes que sigo</option>
+          <option value="small">Todos los que me faltan (series pequeñas)</option>
+        </select></label></div>
+      <div class="row"><label class="want-l"><span>Título del mensaje</span>
+        <input class="input" id="wantHead" value="Busco estos personajes:" autocomplete="off" spellcheck="false"></label></div>
+      <div class="row"><label class="want-c"><input type="checkbox" id="wantBold" checked> Series en negrita</label></div>
+      <span class="hintline" id="wantInfo"></span>
+      <textarea class="input want-text" id="wantText" rows="10" readonly></textarea>
+      <div class="row" id="wantBtns"></div>
+    </div>
+  </div>
+</div>
+
 <div class="modal hidden" id="helpModal" hidden>
   <div class="modal-panel narrow" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="modal-head">
@@ -801,6 +902,9 @@
 <script src="shell.js"></script>
 <script src="photos.js"></script>
 <script src="timers.js"></script>
+<script src="custimg.js"></script>
+<script src="missing.js"></script>
+<script src="faltantes.js"></script>
 <script src="home.js"></script>
 <script src="settings.js"></script>
 <script src="setup.js"></script>
