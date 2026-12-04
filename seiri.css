@@ -1041,3 +1041,9 @@ body[data-tab="missing"] .batch-bar { display: none !important; }
 
 
 .series-char-ka { font-size: 11px; color: var(--kakera); font-variant-numeric: tabular-nums; text-align: center; margin-top: 1px; white-space: nowrap; }
+
+
+
+.grid .card { content-visibility: auto; contain-intrinsic-size: auto 270px; overflow-clip-margin: 24px; }
+.series-card { content-visibility: auto; contain-intrinsic-size: auto 52px; }
+.card .tag.slot { backdrop-filter: none; }
