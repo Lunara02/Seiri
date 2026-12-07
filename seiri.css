@@ -1047,3 +1047,13 @@ body[data-tab="missing"] .batch-bar { display: none !important; }
 .grid .card { content-visibility: auto; contain-intrinsic-size: auto 270px; overflow-clip-margin: 24px; }
 .series-card { content-visibility: auto; contain-intrinsic-size: auto 52px; }
 .card .tag.slot { backdrop-filter: none; }
+
+
+.upd-banner { position: fixed; right: 16px; bottom: 16px; z-index: 450; width: min(440px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--panel); border: 1px solid var(--accent); border-radius: 14px; box-shadow: 0 16px 46px rgba(0,0,0,.45); }
+.upd-banner b { display: block; font-weight: 600; margin-bottom: 4px; }
+.upd-banner span { display: block; color: var(--fg-2); font-size: var(--fs-sm); }
+.upd-acts { display: flex; gap: 8px; justify-content: flex-end; }
+.upd-bar { height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 10px; }
+.upd-bar[hidden] { display: none; }
+.upd-bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.side-foot button.upd { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
