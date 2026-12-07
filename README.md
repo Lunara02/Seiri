@@ -6,9 +6,9 @@ Desktop app (Windows, portable) to organize your [Mudae](https://mudae.net) hare
 
 ## Download
 
-Get **Seiri-Portable-6.3.0.exe** from the [latest release](../../releases/latest). No installer: put it in its own folder and run it. To update, replace the exe and keep your **Seiri Datos** folder next to it; the app tells you in the sidebar when a newer version is out.
+Get **Seiri-Portable-6.3.3.exe** from the [latest release](../../releases/latest). No installer: put it in its own folder and run it. To update, replace the exe and keep your **Seiri Datos** folder next to it; from 6.3.3 on, the app checks on every start and updates itself with one button.
 
-If the single exe does not open on your PC, download **Seiri-6.3.0-carpeta.zip** instead: unzip it, run `Seiri\Seiri.exe`, and your data is kept in a **Seiri Datos** folder next to the `Seiri` folder.
+If the single exe does not open on your PC, download **Seiri-6.3.3-carpeta.zip** instead: unzip it, run `Seiri\Seiri.exe`, and your data is kept in a **Seiri Datos** folder next to the `Seiri` folder.
 
 > Windows may show a SmartScreen warning because the app is not code-signed. Choose *More info → Run anyway*.
 
@@ -57,9 +57,9 @@ Aplicación de escritorio (Windows, portable) para ordenar tu harem de [Mudae](h
 
 ### Descarga
 
-Descarga **Seiri-Portable-6.3.0.exe** desde la [última versión](../../releases/latest). No hay instalador: ponlo en su propia carpeta y ejecútalo. Para actualizar, reemplaza el exe y deja junto a él tu carpeta **Seiri Datos**; la app avisa en la barra lateral cuando hay una versión nueva.
+Descarga **Seiri-Portable-6.3.3.exe** desde la [última versión](../../releases/latest). No hay instalador: ponlo en su propia carpeta y ejecútalo. Para actualizar, reemplaza el exe y deja junto a él tu carpeta **Seiri Datos**; desde la 6.3.3 la app lo comprueba en cada arranque y se actualiza sola con un botón.
 
-Si el exe de un solo archivo no abre en tu PC, descarga en su lugar **Seiri-6.3.0-carpeta.zip**: descomprímelo, ejecuta `Seiri\Seiri.exe` y tus datos se guardan en una carpeta **Seiri Datos** junto a la carpeta `Seiri`.
+Si el exe de un solo archivo no abre en tu PC, descarga en su lugar **Seiri-6.3.3-carpeta.zip**: descomprímelo, ejecuta `Seiri\Seiri.exe` y tus datos se guardan en una carpeta **Seiri Datos** junto a la carpeta `Seiri`.
 
 > Windows puede mostrar un aviso de SmartScreen porque la app no está firmada. Elige *Más información → Ejecutar de todas formas*.
 
