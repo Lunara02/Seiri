@@ -1,5 +1,5 @@
 /* Seiri: funciona sin conexión una vez abierta (solo versión web). Lo reescribe tools/build-web.js */
-const VERSION = '6.3.1';
+const VERSION = '6.3.2';
 const FILES = ["./","app.js","core.js","custimg.js","faltantes.js","home.js","i18n-en.js","i18n.js","index.html","manifest.webmanifest","missing.js","photos.js","pwa.js","search.js","seiri.css","settings.js","setup.js","shell.js","style.css","timers.js","v5.js","icons/icon-192.png","icons/icon-256.png","icons/icon-512.png","icons/sample-miku.png"];
 const CACHE = 'seiri-' + VERSION;
 
